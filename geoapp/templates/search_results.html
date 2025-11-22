@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Results</title>
+    <style>
+        body { font-family: Arial; max-width: 1000px; margin: 50px auto; padding: 20px; }
+        h1 { text-align: center; color: #333; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th { background: #007bff; color: white; padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #ddd; }
+        tr:hover { background: #f5f5f5; }
+        a { display: inline-block; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; margin: 10px; }
+        .nav { text-align: center; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Weather Results</h1>
+    <table>
+        <tr>
+            <th>Country</th>
+            <th>Capital</th>
+            <th>Population</th>
+            <th>Temperature (°C)</th>
+            <th>Weather</th>
+        </tr>
+        {% for r in results %}
+        <tr>
+            <td>{{ r.country }}</td>
+            <td>{{ r.capital }}</td>
+            <td>{{ r.population }}</td>
+            <td>{{ r.temperature_celsius }}</td>
+            <td>{{ r.weather_description }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <div class="nav">
+        <a href="{% url 'home' %}">Search Again</a>
+        <a href="{% url 'history' %}">View History</a>
+    </div>
+</body>
+</html>
